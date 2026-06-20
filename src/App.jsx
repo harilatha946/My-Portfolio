@@ -338,7 +338,7 @@ function ExperienceStory() {
   const sDescRef = useRef(null);
   const tagsRowRef = useRef(null);
   const stepCounterRef = useRef(null);
-  const scNumRef = useRef(null);
+  
   const rHeaderRef = useRef(null);
   const glowEndRef = useRef(null);
   const finalCtaRef = useRef(null);
@@ -351,11 +351,11 @@ function ExperienceStory() {
   });
 
   const steps = [
-    { title: 'Beginning the Journey', desc: 'Joined Digisailor as a Software Developer Intern. First step into real industry — learning team workflow, project structure, and professional development culture.', tags: ['Onboarding', 'Team', 'Workflow'], skills: 0 },
-    { title: 'Frontend Dev', desc: 'Dived into React. Built reusable components, managed state with hooks, created fully responsive layouts. First real UI features shipped to production.', tags: ['React', 'Tailwind CSS', 'Bootstrap', 'HTML', 'CSS'], skills: 5 },
-    { title: 'Backend Dev', desc: 'Built REST APIs using Python Flask. Designed endpoints, connected MongoDB, integrated backend with frontend. Understood full request-response lifecycle.', tags: ['Flask', 'Python', 'MongoDB', 'Firebase', 'Supabase'], skills: 10 },
-    { title: 'API & Deploy', desc: 'Tackled real production bugs. Integrated Twilio and OpenWeather APIs. Deployed complete full-stack MERN applications on Vercel and Render end-to-end.', tags: ['RESTful API', 'Twilio API', 'OpenWeather API', 'Vercel', 'Render'], skills: 15 },
-    { title: '6 Months of Real Work', desc: 'Worked on real projects at Digisailor for 6 months. Built full-stack apps, shipped features, solved real problems. Grew into a confident developer — now looking for the right team.', tags: ['6 Months', 'Full-Stack', 'MERN', 'Growth'], skills: 20 },
+    { title: 'Beginning the Journey', desc: 'Joined Digisailor as a Software Developer Intern and stepped into the world of real software development. Learned team collaboration, project workflows, version control, and industry best practices while contributing to live projects.', tags: ['Onboarding', 'Team', 'Workflow']},
+    { title: 'Frontend Dev', desc: 'Worked extensively with React to build responsive and user-friendly interfaces. Developed reusable components, managed application state, and delivered production-ready features focused on performance and user experience.', tags: ['React', 'Tailwind CSS', 'Bootstrap', 'HTML', 'CSS']},
+    { title: 'Backend Dev', desc: 'Built RESTful APIs using Python Flask, Node.js, and Express.js. Managed databases, handled backend logic, and integrated frontend applications with scalable backend services.', tags: ['Flask', 'Python', 'MongoDB', 'Firebase', 'Supabase']},
+    { title: 'API & Deploy', desc: 'Integrated third-party APIs including Twilio and OpenWeather to add real-world functionality. Deployed full-stack applications using Vercel and Render, resolved production issues, and ensured smooth end-to-end performance', tags: ['RESTful API', 'Twilio API', 'OpenWeather API', 'Vercel', 'Render']},
+    { title: '6 Months of Real Work', desc: 'Built RESTful APIs using Python Flask, Node.js, and Express.js. Managed databases, handled backend logic, and integrated frontend applications with scalable backend services. Grew into a confident developer — now looking for the right team.', tags: ['6 Months', 'Full-Stack', 'MERN', 'Growth']},
   ];
 
   const iconPos = [{ l: '50%', t: '7%' }, { l: '28%', t: '27%' }, { l: '72%', t: '48%' }, { l: '28%', t: '70%' }, { l: '50%', t: '91%' }];
@@ -528,17 +528,6 @@ function ExperienceStory() {
       s.twDesc = iv;
     }
 
-    function rollCounter(from, to) {
-      const el = scNumRef.current;
-      const dur = 900, start = performance.now();
-      function step(now) {
-        const p = Math.min((now - start) / dur, 1);
-        const ease = p === 1 ? 1 : 1 - Math.pow(2, -10 * p) * Math.cos((p * 10 - 0.75) * (2 * Math.PI) / 3);
-        el.textContent = Math.round(from + (to - from) * ease);
-        if (p < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    }
 
     function cascadeCards(idx) {
       for (let i = 0; i < 5; i++) {
@@ -654,7 +643,7 @@ function ExperienceStory() {
         d.className = 'xp-scdot' + (i < s.current ? ' xp-scdot-done' : i === s.current ? ' xp-scdot-now' : '');
         sc.appendChild(d);
       });
-      rollCounter(steps[from].skills, st.skills);
+      
       if (stepLblRef.current) stepLblRef.current.textContent = `0${s.current + 1} / 0${steps.length}`;
       if (btnPRef.current) btnPRef.current.disabled = s.current === 0;
       if (btnNRef.current) btnNRef.current.disabled = s.current === steps.length - 1;
@@ -735,10 +724,10 @@ function ExperienceStory() {
   }, []);
 
   const cardData = [
-    { num: '01', title: 'Starting Career', body: 'Joined Digisailor. Learned industry workflow and team collaboration.' },
-    { num: '02', title: 'Frontend Dev', body: 'Built React UIs. Responsive components. Improved user experience.' },
-    { num: '03', title: 'Backend Dev', body: 'Created Flask APIs. Connected frontend and backend systems.' },
-    { num: '04', title: 'Full Stack Apps', body: 'Built & deployed real MERN projects. Debugged and optimized.' },
+    { num: '01', title: 'Starting Career', body: 'Started my career at Digisailor as a Software Developer Intern, learning industry workflows and collaborating on real projects.' },
+    { num: '02', title: 'Frontend Dev', body: 'Built responsive and user-friendly interfaces using React, Tailwind CSS, and modern frontend practices.' },
+    { num: '03', title: 'Backend Dev', body: 'Developed RESTful APIs with Python Flask, integrated databases, and connected frontend applications seamlessly.' },
+    { num: '04', title: 'Full Stack Apps', body: 'Worked with RESTful APIs, integrated external services, handled data exchange between frontend and backend, and deployed applications to production.' },
     { num: '05', title: 'Available for Hire', body: 'Actively seeking Software Engineer and Full Stack Developer opportunities. Ready to contribute, learn, and grow in a dynamic team.' },
   ];
 
@@ -793,9 +782,6 @@ function ExperienceStory() {
         .xp-scdot{width:5px;height:5px;border-radius:50%;background:#0f172a;border:1px solid #1e293b;transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);}
         .xp-scdot-done{background:#6366f1!important;border-color:#6366f1!important;box-shadow:0 0 4px rgba(99,102,241,0.6)!important;}
         .xp-scdot-now{background:#22d3ee!important;border-color:#22d3ee!important;box-shadow:0 0 8px #22d3ee!important;transform:scale(1.5)!important;}
-        .xp-skills-ctr{margin-top:0.6rem;display:flex;align-items:center;gap:6px;}
-        .xp-sc-num{font-size:18px;font-weight:900;color:#22d3ee;line-height:1;min-width:28px;text-shadow:0 0 12px rgba(34,211,238,0.6);}
-        .xp-sc-label{font-size:8px;color:#1e293b;letter-spacing:0.1em;}
         .xp-s-center{position:relative;overflow:hidden;}
         .xp-s-center svg{width:100%;height:100%;position:absolute;inset:0;}
         .xp-av-wrap{position:absolute;transform:translate(-50%,-50%);transition:left 0.85s cubic-bezier(0.4,0,0.2,1),top 0.85s cubic-bezier(0.4,0,0.2,1);z-index:6;}
@@ -827,8 +813,8 @@ function ExperienceStory() {
         .xp-tool-chips{position:absolute;top:50%;left:50%;pointer-events:none;z-index:10;}
         .xp-tool-chip{position:absolute;transform:translate(-50%,-50%) scale(0);opacity:0;background:rgba(8,11,22,0.96);border:1px solid rgba(34,211,238,0.25);border-radius:999px;padding:3px 10px;font-size:7.5px;font-weight:700;color:#22d3ee;white-space:nowrap;transition:transform 0.5s cubic-bezier(0.34,1.56,0.64,1),opacity 0.4s ease;}
         @media(max-width:400px){.xp-tool-chip{display:none;}}
-        .xp-s-right{padding:1.2rem 0.8rem;flex-direction:column;justify-content:center;border-left:0.5px solid rgba(255,255,255,0.04);}
-        .xp-r-header{font-size:8px;letter-spacing:0.2em;color:#334155;text-transform:uppercase;margin-bottom:0.5rem;}
+        .xp-s-right{padding:1.2rem 0.8rem;flex-direction:column;justify-content:flex-start;border-left:0.5px solid rgba(255,255,255,0.04);}
+        .xp-r-header{font-size:8px;letter-spacing:0.2em;color:#334155;text-transform:uppercase;margin-bottom:0.2rem;}
         .xp-glass-cards{display:flex;flex-direction:column;gap:5px;}
         .xp-gc{background:rgba(255,255,255,0.015);border:0.5px solid rgba(255,255,255,0.05);border-radius:10px;padding:8px 10px;transition:all 0.45s cubic-bezier(0.22,1,0.36,1);opacity:1;position:relative;overflow:hidden;}
         .xp-gc-lit{background:rgba(34,211,238,0.06)!important;border-color:rgba(34,211,238,0.25)!important;}
@@ -887,10 +873,6 @@ function ExperienceStory() {
             <p className="xp-s-desc" ref={sDescRef} />
             <div className="xp-tags" ref={tagsRowRef} />
             <div className="xp-step-counter" ref={stepCounterRef} />
-            <div className="xp-skills-ctr">
-              <span className="xp-sc-num" ref={scNumRef}>0</span>
-              <span className="xp-sc-label">SKILLS UNLOCKED</span>
-            </div>
           </div>
 
           <div className="xp-s-center" id="xp-sCenter">
@@ -1251,7 +1233,7 @@ export default function App() {
   const education = [
     {
       degree: "M.Sc. Computer Science with AI", college: "Kamaraj College",
-      duration: "08/2024 – 04/2026", loc: "Thoothukudi", status: "Ongoing",
+      duration: "08/2024 – 04/2026", loc: "Thoothukudi", status: "Completed",
       summary: "Specializing in Artificial Intelligence and Machine Learning. Coursework covers deep learning, neural networks, NLP, and advanced algorithms.",
     },
     {
@@ -1353,7 +1335,7 @@ export default function App() {
       </motion.nav>
 
       {/* ── MAIN ── */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10" style={{ minHeight: 'calc(100vh - 120px)' }}>
         <AnimatePresence mode="wait">
 
           {active === 'about' && (
@@ -1371,7 +1353,7 @@ export default function App() {
               <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
                 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-white mb-3 sm:mb-4 leading-tight">
                 Hi, I'm{' '}
-                <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">HARILATHA</span>
+                <span className="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">HARI LATHA</span>
               </motion.h1>
 
               <motion.h2 initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}
@@ -1381,7 +1363,7 @@ export default function App() {
 
               <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}
                 className="text-slate-400 text-sm sm:text-base lg:text-lg leading-relaxed mb-7 sm:mb-10 max-w-2xl">
-                I am a Full Stack Developer with hands-on experience in building production-grade web applications using the MERN stack and Python Flask. My expertise lies in designing and consuming RESTful APIs, integrating third-party services, and delivering scalable applications. Currently pursuing an M.Sc. in Computer Science with AI.
+                I am a Full Stack Developer with hands-on experience in building production-grade web applications using the MERN stack and Python Flask. My expertise lies in designing and consuming RESTful APIs, integrating third-party services, and delivering scalable applications. I hold an M.Sc. in Computer Science with AI.
               </motion.p>
 
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}
@@ -1530,7 +1512,7 @@ export default function App() {
             <motion.section key="education"
               initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.25 }}
-              className="py-6 sm:py-10 mb-16"
+              className="py-6 sm:py-10 mb-4"
             >
               <SectionHeader icon={GraduationCap} label="Academic Background" color="amber" />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
@@ -1538,7 +1520,7 @@ export default function App() {
                   <GlassCard key={i} delay={i * 0.08} accent="bg-gradient-to-r from-amber-500/60 to-transparent" className="p-4 sm:p-6">
                     <div className="flex justify-between items-start mb-3 sm:mb-4 gap-2">
                       <span className="text-[9px] sm:text-[10px] font-bold text-amber-400 bg-amber-400/10 px-2 sm:px-3 py-1 rounded-full border border-amber-500/20 uppercase tracking-wider">{edu.duration}</span>
-                      <span className={`text-[8px] sm:text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0 ${edu.status === 'Ongoing' ? 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20' : 'text-slate-400 bg-slate-500/10 border border-slate-500/20'}`}>{edu.status}</span>
+                      <span className={`text-[8px] sm:text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0 ${edu.status === 'Completed' ? 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20' : 'text-slate-400 bg-slate-500/10 border border-slate-500/20'}`}>{edu.status}</span>
                     </div>
                     <h3 className="text-base sm:text-lg font-black text-white">{edu.degree}</h3>
                     <p className="text-slate-400 text-xs sm:text-sm mt-1 font-medium">{edu.college}</p>
@@ -1611,8 +1593,8 @@ export default function App() {
                   </div>
                   <div style={{ padding: 'clamp(1.25rem, 4vw, 2.5rem)', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                     {[
-                      { label: 'Your Name', type: 'text', placeholder: 'John Doe' },
-                      { label: 'Email Address', type: 'email', placeholder: 'john@example.com' },
+                      { label: 'Your Name', type: 'text', placeholder: 'Your Name' },
+                      { label: 'Email Address', type: 'email', placeholder: 'your@gmail.com' },
                     ].map(f => (
                       <div key={f.label}>
                         <label style={{ display: 'block', color: 'rgba(255,255,255,0.35)', fontSize: 9, letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: 7, fontWeight: 700 }}>{f.label}</label>
@@ -1642,7 +1624,7 @@ export default function App() {
         </AnimatePresence>
       </main>
 
-      <footer className="border-t border-white/5 py-6 sm:py-8 text-center"
+      <footer className="mt-auto border-t border-white/5 py-3 sm:py-4 text-center"
         style={{ background: 'rgba(8,11,22,0.8)', backdropFilter: 'blur(20px)' }}>
         <p className="text-[10px] sm:text-xs text-slate-600 tracking-widest uppercase px-4">
           © 2026 Hari Latha · Full Stack Developer · All Rights Reserved
